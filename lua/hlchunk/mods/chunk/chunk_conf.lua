@@ -10,6 +10,7 @@ local BaseConf = require("hlchunk.mods.base_mod.base_conf")
 
 ---@class HlChunk.ChunkConf : HlChunk.BaseConf
 ---@field use_treesitter boolean
+---@field shift_render_to_left boolean
 ---@field chars table<string, string>
 ---@field textobject string
 ---@field max_file_size number
@@ -25,6 +26,7 @@ local ChunkConf = class(BaseConf, function(self, conf)
             { fg = "#c21f30" },
         },
         use_treesitter = true,
+        shift_render_to_left = true,
         chars = {
             left_arrow = "─",
             horizontal_line = "─",
@@ -44,6 +46,7 @@ local ChunkConf = class(BaseConf, function(self, conf)
 
     self.priority = conf.priority
     self.use_treesitter = conf.use_treesitter
+    self.shift_render_to_left = conf.shift_render_to_left
     self.chars = conf.chars
     self.textobject = conf.textobject
     self.max_file_size = conf.max_file_size
